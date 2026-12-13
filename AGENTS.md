@@ -160,10 +160,11 @@ unless you want a single-language product.
 values are the `voice` field options in the catalog.
 
 **Tune the engineering parameters.**
-`ConversationConfig.parameters` — the transcription model, audio
-formats and rates, turn detection. Keys are the catalog's field
-ids; anything not named keeps the catalog default. The persona and
-the voice have their own fields and win over entries here.
+`ConversationConfig.parameters` covers the reasoning effort, the
+transcription model, audio formats and rates, and turn detection.
+Keys are the catalog's field ids; anything not named keeps the
+catalog default. The persona and the voice have their own fields
+and win over entries here.
 
 **Drop the other two screens.** This app also ships transcription
 and text-to-speech tabs. Delete `src/ui/transcription/`,
