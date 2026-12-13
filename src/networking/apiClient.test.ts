@@ -1,5 +1,5 @@
 import { WiroAuthHeaders, API_KEY_HEADER } from '../auth';
-import { gptRealtimeMini } from '../models/catalog';
+import { gptRealtime21Mini } from '../models/catalog';
 import { modelSlug } from '../models/modelDefinition';
 import { DefaultWiroApiClient } from './apiClient';
 import { WiroFailure, WiroFailureCode } from './failure';
@@ -28,13 +28,13 @@ describe('DefaultWiroApiClient', () => {
     const cancellation = new WiroRequestCancellation();
 
     const result = await client.runModel(
-      gptRealtimeMini,
+      gptRealtime21Mini,
       { voice: 'alloy' },
       cancellation,
     );
 
     expect(result).toEqual({ taskId: '2221', taskToken: 'task-token' });
-    expect(httpClient.path).toBe('/Run/openai/gpt-realtime-mini');
+    expect(httpClient.path).toBe('/Run/openai/gpt-realtime-2-1-mini');
     expect(httpClient.body?.voice).toBe('alloy');
     expect(httpClient.cancellation).toBe(cancellation);
     expect(httpClient.headers).toEqual({ [API_KEY_HEADER]: 'api-key' });
@@ -49,7 +49,7 @@ describe('DefaultWiroApiClient', () => {
     );
 
     await expect(
-      client.runModel(gptRealtimeMini, {}, null),
+      client.runModel(gptRealtime21Mini, {}, null),
     ).rejects.toBe(WiroFailure.MalformedResponse);
   });
 
@@ -71,7 +71,7 @@ describe('DefaultWiroApiClient', () => {
 
     let failure: WiroFailure | undefined;
     try {
-      await client.runModel(gptRealtimeMini, {}, null);
+      await client.runModel(gptRealtime21Mini, {}, null);
     } catch (error) {
       failure = error as WiroFailure;
     }
@@ -92,7 +92,7 @@ describe('DefaultWiroApiClient', () => {
     );
 
     await expect(
-      client.runModel(gptRealtimeMini, {}, null),
+      client.runModel(gptRealtime21Mini, {}, null),
     ).rejects.toBe(WiroFailure.Authentication);
   });
 
@@ -129,6 +129,6 @@ describe('DefaultWiroApiClient', () => {
   });
 
   it('uses the canonical owner/slug from the model catalog', () => {
-    expect(modelSlug(gptRealtimeMini)).toBe('openai/gpt-realtime-mini');
+    expect(modelSlug(gptRealtime21Mini)).toBe('openai/gpt-realtime-2-1-mini');
   });
 });

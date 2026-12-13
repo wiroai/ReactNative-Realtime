@@ -23,7 +23,7 @@ function stringParam(
 }
 
 describe('SpeechToSpeechSessionService', () => {
-  it('starts gpt-realtime with verified PCM parameters', async () => {
+  it('starts the conversation model with verified PCM parameters', async () => {
     const dependencies = new ConversationTestDependencies();
     const service = dependencies.createService();
 
@@ -703,7 +703,7 @@ describe('SpeechToSpeechSessionService', () => {
     const dependencies = new ConversationTestDependencies();
     const service = dependencies.createService({
       parameterOverrides: {
-        transcription_model: 'whisper-1',
+        transcription_model: 'gpt-realtime-whisper',
         turn_detection_threshold: '0.6',
         voice: 'cedar',
       },
@@ -711,7 +711,9 @@ describe('SpeechToSpeechSessionService', () => {
 
     await service.start();
 
-    expect(stringParam(dependencies, 'transcription_model')).toBe('whisper-1');
+    expect(stringParam(dependencies, 'transcription_model')).toBe(
+      'gpt-realtime-whisper',
+    );
     expect(stringParam(dependencies, 'turn_detection_threshold')).toBe(0.6);
     expect(stringParam(dependencies, 'voice')).toBe(ConversationConfig.VOICE);
 
