@@ -1,4 +1,4 @@
-import { gptRealtimeMini } from '../models/catalog';
+import { gptRealtime21Mini } from '../models/catalog';
 import { modelSlug } from '../models/modelDefinition';
 import { FakeWiroApiClient } from './support/fakeWiroApiClient';
 import { RealtimeTaskLauncher } from './taskLauncher';
@@ -9,7 +9,7 @@ describe('RealtimeTaskLauncher', () => {
     const launcher = new RealtimeTaskLauncher(apiClient);
 
     const runResult = await launcher.launch(
-      gptRealtimeMini,
+      gptRealtime21Mini,
       { sampleRate: 24000 },
       () => true,
     );
@@ -19,7 +19,7 @@ describe('RealtimeTaskLauncher', () => {
     expect(apiClient.lastParameters?.sampleRate).toBe(24000);
     expect(
       apiClient.lastModel && modelSlug(apiClient.lastModel),
-    ).toBe(modelSlug(gptRealtimeMini));
+    ).toBe(modelSlug(gptRealtime21Mini));
   });
 
   it('terminates a task that arrives after the caller moved on', async () => {
@@ -27,7 +27,7 @@ describe('RealtimeTaskLauncher', () => {
     const launcher = new RealtimeTaskLauncher(apiClient);
 
     const runResult = await launcher.launch(
-      gptRealtimeMini,
+      gptRealtime21Mini,
       {},
       () => false,
     );
@@ -40,7 +40,7 @@ describe('RealtimeTaskLauncher', () => {
     const apiClient = new FakeWiroApiClient();
     const launcher = new RealtimeTaskLauncher(apiClient);
 
-    await launcher.launch(gptRealtimeMini, {}, () => false);
+    await launcher.launch(gptRealtime21Mini, {}, () => false);
     await launcher.terminateBestEffort();
 
     expect(apiClient.terminatedTaskIds).toEqual(['task-1']);
@@ -50,7 +50,7 @@ describe('RealtimeTaskLauncher', () => {
     const apiClient = new FakeWiroApiClient();
     const launcher = new RealtimeTaskLauncher(apiClient);
 
-    await launcher.launch(gptRealtimeMini, {}, () => true);
+    await launcher.launch(gptRealtime21Mini, {}, () => true);
     await launcher.terminateBestEffort();
     await launcher.terminateBestEffort();
 
@@ -61,7 +61,7 @@ describe('RealtimeTaskLauncher', () => {
     const apiClient = new FakeWiroApiClient();
     const launcher = new RealtimeTaskLauncher(apiClient);
 
-    await launcher.launch(gptRealtimeMini, {}, () => true);
+    await launcher.launch(gptRealtime21Mini, {}, () => true);
     launcher.release();
     await launcher.terminateBestEffort();
 
@@ -73,7 +73,7 @@ describe('RealtimeTaskLauncher', () => {
     apiClient.holdRunModel = true;
     const launcher = new RealtimeTaskLauncher(apiClient);
 
-    const pending = launcher.launch(gptRealtimeMini, {}, () => true);
+    const pending = launcher.launch(gptRealtime21Mini, {}, () => true);
     await apiClient.waitUntilHolding();
     launcher.cancelPendingRequest();
 
@@ -86,7 +86,7 @@ describe('RealtimeTaskLauncher', () => {
     const apiClient = new FakeWiroApiClient();
     const launcher = new RealtimeTaskLauncher(apiClient);
 
-    await launcher.launch(gptRealtimeMini, {}, () => true);
+    await launcher.launch(gptRealtime21Mini, {}, () => true);
     launcher.cancelPendingRequest();
 
     expect(apiClient.lastCancellation?.isCancelled).toBe(false);

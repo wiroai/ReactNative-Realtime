@@ -115,7 +115,7 @@ Package / bundle id is `ai.wiro.realtime` on both platforms.
    `task_postprocess_end`.
 
 Wiro charges a realtime task turn by turn while it runs, and what a
-turn costs depends on the model: `openai/gpt-realtime-mini` is
+turn costs depends on the model: `openai/gpt-realtime-2-1-mini` is
 priced by the tokens of each reply, while a time-priced model
 charges for the session time since its previous charge, so a task
 held open on one keeps charging. The server does not keep a quiet

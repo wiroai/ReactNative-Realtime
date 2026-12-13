@@ -1,4 +1,4 @@
-import { gptRealtimeMini } from '../models/catalog';
+import { gptRealtime21Mini } from '../models/catalog';
 import { ModelDefinition } from '../models/modelDefinition';
 import { ModelParameterValues } from '../models/modelParameterValues';
 
@@ -29,7 +29,7 @@ export const ConversationConfig = {
   /** Which voice answers. The full list lives in the catalog. */
   VOICE: 'marin',
 
-  model: gptRealtimeMini as ModelDefinition,
+  model: gptRealtime21Mini as ModelDefinition,
 
   /**
    * Engineering overrides. Keys are catalog field ids. Persona and
@@ -43,9 +43,9 @@ export const ConversationConfig = {
    *
    * Zero, so leaving the screen ends the conversation. Wiro charges a
    * realtime task turn by turn while it runs, and what a turn costs
-   * depends on the model: `openai/gpt-realtime-mini` is priced by the
-   * tokens of each reply, while a time-priced model charges for the
-   * session time since its previous charge. A held task keeps the
+   * depends on the model: `openai/gpt-realtime-2-1-mini` is priced by
+   * the tokens of each reply, while a time-priced model charges for
+   * the session time since its previous charge. A held task keeps the
    * model session open for someone who is not there, which a
    * time-priced model charges for. The server closes a session after
    * 30 seconds without speech, so keep any grace period well under

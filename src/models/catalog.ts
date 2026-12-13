@@ -10,8 +10,8 @@ function options(...values: string[]): ModelFieldOption[] {
 }
 
 /**
- * Model parameter table from Wiro MCP `get_model_schema` on
- * 2026-09-02.
+ * Model parameter table from Wiro MCP `get_model_schema`: the
+ * conversation model on 2026-12-13, the others on 2026-09-02.
  *
  * Field ids and options match the live schemas. Catalog defaults
  * that the schema omits are the values that keep the local PCM
@@ -19,10 +19,10 @@ function options(...values: string[]): ModelFieldOption[] {
  * Kotlin-Realtime's working first pass.
  */
 
-export const gptRealtimeMini: ModelDefinition = {
+export const gptRealtime21Mini: ModelDefinition = {
   owner: 'openai',
-  slug: 'gpt-realtime-mini',
-  displayName: 'GPT Realtime Mini',
+  slug: 'gpt-realtime-2-1-mini',
+  displayName: 'GPT Realtime 2.1 Mini',
   direction: RealtimeDirection.SpeechToSpeech,
   fields: [
     {
@@ -58,17 +58,23 @@ export const gptRealtimeMini: ModelDefinition = {
       includeInFirstPass: true,
     },
     {
+      id: 'reasoning',
+      label: 'Reasoning effort',
+      kind: ModelFieldKind.Select,
+      isRequired: false,
+      includeInFirstPass: true,
+      options: options('none', 'low', 'medium', 'high'),
+      defaultValue: 'low',
+    },
+    // Only the transcribers the model offers with no shutdown date.
+    {
       id: 'transcription_model',
       label: 'Transcription model',
       kind: ModelFieldKind.Select,
       isRequired: false,
       includeInFirstPass: true,
-      options: options(
-        'gpt-4o-mini-transcribe',
-        'gpt-4o-transcribe',
-        'whisper-1',
-      ),
-      defaultValue: 'gpt-4o-mini-transcribe',
+      options: options('gpt-live-transcribe', 'gpt-realtime-whisper'),
+      defaultValue: 'gpt-live-transcribe',
     },
     {
       id: 'input_audio_format',
@@ -264,7 +270,7 @@ export const voxcpm2: ModelDefinition = {
 };
 
 export const wiroModelCatalog: readonly ModelDefinition[] = [
-  gptRealtimeMini,
+  gptRealtime21Mini,
   voxtralMiniRealtime,
   mossTtsRealtime,
   voxcpm2,

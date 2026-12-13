@@ -1,4 +1,4 @@
-import { gptRealtimeMini } from '../../../models/catalog';
+import { gptRealtime21Mini } from '../../../models/catalog';
 import { ModelDefinition } from '../../../models/modelDefinition';
 import { ModelParameterValues } from '../../../models/modelParameterValues';
 import { RealtimeSessionGuard } from '../../../audio/sessionGuard';
@@ -16,7 +16,7 @@ import { conversationParameterValues } from '../../../app/conversationConfig';
  * tests can drive the stage pattern directly with `setSnapshot`.
  */
 export class FakeConversationController implements ConversationSessionController {
-  readonly model: ModelDefinition = gptRealtimeMini;
+  readonly model: ModelDefinition = gptRealtime21Mini;
   readonly parameters: ModelParameterValues = conversationParameterValues();
   readonly sessionGuard = new RealtimeSessionGuard();
   readonly voiceActivity = new ConversationVoiceActivity();
